@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check live weather conditions and a 5-day forecast for any city worldwide. Built with Open-Meteo API.">
+  <title>SkyLine Weather - Live Weather & Forecast</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icon">⛅</span>
+        <h1 class="logo-title">SkyLine Weather</h1>
+      </div>
+      
+      <!-- Search Form -->
+      <div class="search-container">
+        <form id="search-form" class="search-form" onsubmit="event.preventDefault();">
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search for a city..." 
+            aria-label="City Name"
+            required
+            autocomplete="off"
+          >
+          <button type="submit" id="search-button" class="btn-search">
+            <span>Search</span>
+          </button>
+        </form>
+        <!-- Search History Pills -->
+        <div id="search-history" class="search-history">
+          <!-- Dynamically populated tags -->
+        </div>
+      </div>
+
+      <!-- Controls (Unit Toggle & Geolocation trigger) -->
+      <div class="header-controls">
+        <button id="geo-button" class="btn-control" title="Use current location" aria-label="Use Current Location">
+          📍 Local Weather
+        </button>
+        <div class="unit-toggle-container">
+          <button id="unit-toggle" class="btn-toggle" aria-label="Toggle Temperature Unit">
+            <span class="unit-label active" id="unit-c">°C</span>
+            <span class="unit-divider">|</span>
+            <span class="unit-label" id="unit-f">°F</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Body -->
+  <main class="app-main">
+    <div class="main-container">
+      <!-- Loading Indicator -->
+      <div id="loading-state" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Loading weather details...</p>
+      </div>
+
+      <!-- Error Message Area -->
+      <div id="error-message" class="error-message hidden">
+        <span class="error-icon">⚠️</span>
+        <span id="error-text" class="error-text">City not found. Please try another search.</span>
+      </div>
+
+      <!-- Weather Dashboard Area -->
+      <article id="weather-dashboard" class="weather-dashboard hidden">
+        <!-- Hero Section: Teal/Blue background -->
+        <section id="weather-hero" class="weather-hero">
+          <div class="hero-content">
+            <div id="hero-icon-container" class="hero-icon-container">
+              <!-- Animated Weather Icon will be injected here -->
+            </div>
+            <div class="hero-details">
+              <h2 id="city-name" class="city-name">--</h2>
+              <div id="temperature-display" class="temperature-display">--°C</div>
+              <p id="weather-description" class="weather-description">--</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stats Row: 3 Equal Columns -->
+        <section class="stats-section">
+          <div class="stats-row">
+            <div class="stat-card" id="stat-humidity">
+              <div class="stat-icon">💧</div>
+              <div class="stat-value" id="humidity-value">--%</div>
+              <div class="stat-label">Humidity</div>
+            </div>
+            <div class="stat-card" id="stat-wind">
+              <div class="stat-icon">💨</div>
+              <div class="stat-value" id="wind-value">-- km/h</div>
+              <div class="stat-label">Wind Speed</div>
+            </div>
+            <div class="stat-card" id="stat-uv">
+              <div class="stat-icon">☀️</div>
+              <div class="stat-value" id="uv-value">--</div>
+              <div class="stat-label">UV Index</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5-Day Forecast Section -->
+        <section class="forecast-section">
+          <h3 class="forecast-title">5-Day Forecast</h3>
+          <div id="forecast-list" class="forecast-list">
+            <!-- Dynamically populated forecast rows -->
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
